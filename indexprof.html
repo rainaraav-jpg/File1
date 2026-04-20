@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rain Araav | Personal Discovery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --card: #111111;
+            --accent: #ffffff;
+            --text-dim: #888888;
+            --border: #222222;
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--accent);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: var(--accent);
+            z-index: 1000;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 20px;
+        }
+
+        .name-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .tagline {
+            font-style: italic;
+            color: var(--text-dim);
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        .section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 30px;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section:hover {
+            border-color: #444;
+            transform: scale(1.02);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        h2 {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--text-dim);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+
+        h2::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            margin-left: 15px;
+        }
+
+        .basics-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .info-pill {
+            background: var(--glass);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .label {
+            display: block;
+            font-size: 0.65rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .value {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .vibe-text {
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: var(--text-dim);
+        }
+
+        .vibe-text strong { color: var(--accent); }
+
+        .comm-item {
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 2px solid var(--accent);
+        }
+
+        .boundary-card {
+            background: rgba(255, 0, 0, 0.05);
+            border: 1px solid rgba(255, 0, 0, 0.1);
+            padding: 20px;
+            border-radius: 16px;
+            margin-top: 20px;
+        }
+
+        .love-lang-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .dot {
+            height: 8px;
+            width: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            margin-top: 8px;
+        }
+
+        .social-battery-box {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(to bottom, var(--glass), transparent);
+            border-radius: 20px;
+        }
+
+        .footer-action {
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .btn-copy {
+            background: var(--accent);
+            color: #000;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(255,255,255,0.2);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            color: #000;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: none;
+            z-index: 1001;
+        }
+
+        @media (max-width: 400px) {
+            .name-title { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scroll-progress" id="progressBar"></div>
+
+    <div class="container">
+        <header>
+            <h1 class="name-title">Rain Araav</h1>
+            <p class="tagline">"Quality over frequency. Deep talks over small talks."</p>
+        </header>
+
+        <section class="section" id="basics">
+            <h2>👤 THE BASICS</h2>
+            <div class="basics-grid">
+                <div class="info-pill">
+                    <span class="label">Physicals</span>
+                    <span class="value">177 cm | Proporsional</span>
+                </div>
+                <div class="info-pill">
+                    <span class="label">Zodiac</span>
+                    <span class="value">Scorpio (Loyal, intens, tapi butuh ruang)</span>
+                </div>
+            </div>
+            <div class="vibe-text">
+                <span class="label">The Vibe</span>
+                Awalnya mungkin terlihat tenang, tapi kalau frekuensi sudah sama, pembicaraan bisa meluas ke hal-hal paling random sekalipun.
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🕰️ COMMUNICATION STYLE</h2>
+            <div class="comm-item">
+                <span class="label">Daytime</span>
+                <span class="value">Fast-paced & Busy.</span> Saya tidak punya banyak waktu luang di siang hari.
+            </div>
+            <div class="comm-item">
+                <span class="label">Evening</span>
+                <span class="value">Active & Available.</span> Malam adalah waktu terbaik untuk bertukar cerita, baik lewat chat maupun telepon.
+            </div>
+            <div class="boundary-card">
+                <span class="label" style="color: #ff4d4d;">The Boundaries</span>
+                <p style="font-size: 0.9rem;">Saya sangat menghargai kepercayaan. Saya tipe orang yang <strong>tidak suka dituntut</strong> untuk lapor kabar setiap saat (no share-loc, no pap rutin, no constant validation). Bagi saya, kenyamanan dibangun di atas rasa percaya, bukan pengawasan.</p>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>❤️ LOVE LANGUAGE (GIVING)</h2>
+            <p style="font-size: 0.8rem; color: var(--text-dim); margin-bottom: 20px;">Jika kita sudah berada di zona nyaman, ini adalah cara saya menunjukkan apresiasi:</p>
+            
+            <div class="love-lang-item">
+                <div class="dot"></div>
+                <div>
+                    <span class="value">Physical Touch</span>
+                    <p class="label" style="text-transform: none;">Kedekatan fisik adalah cara saya berkomunikasi tanpa kata.</p>
+                </div>
+            </div>
+            <div class="love-lang-item">
+                <div class="dot"></div>
+                <div>
+                    <span class="value">Act of Service</span>
+                    <p class="label" style="text-transform: none;">Saya lebih suka menunjukkan perhatian lewat tindakan nyata.</p>
+                </div>
+            </div>
+            <div class="love-lang-item">
+                <div class="dot"></div>
+                <div>
+                    <span class="value">Receiving Gift</span>
+                    <p class="label" style="text-transform: none;">Sesekali, saya suka memberikan kejutan kecil sebagai tanda saya mengingat Anda.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <h2>🔋 SOCIAL BATTERY & COMFORT</h2>
+            <div class="social-battery-box">
+                <div class="comm-item" style="border: none; padding: 0;">
+                    <span class="label">Battery</span>
+                    <p class="value">Tidak ada batas waktu tertentu. Selama suasananya nyaman, baterai sosial saya tidak akan habis.</p>
+                </div>
+                <div class="comm-item" style="border: none; padding: 0; margin-top: 20px;">
+                    <span class="label">Topik</span>
+                    <p style="font-size: 0.9rem; color: var(--text-dim);">Saya sering bingung mencari topik di awal, jadi silakan lempar hal random apa pun. Saya lebih menikmati diskusi yang mengalir daripada tanya-jawab formal seperti interogasi.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="footer-action">
+            <button class="btn-copy" onclick="copyToClipboard()">Salin Tautan Profil</button>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Link Profil Disalin!</div>
+
+    <script>
+        // Fitur 1: Scroll Progress Bar
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progressBar").style.width = scrolled + "%";
+            
+            // Fitur 2: Reveal Animation on Scroll
+            reveal();
+        };
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".section");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("visible");
+                }
+            }
+        }
+
+        // Jalankan reveal sekali saat load
+        reveal();
+
+        // Fitur 3: Copy to Clipboard Functionality
+        function copyToClipboard() {
+            const el = document.createElement('textarea');
+            el.value = window.location.href;
+            document.body.appendChild(el);
+            el.select();
+            document.execCommand('copy');
+            document.body.removeChild(el);
+            
+            const toast = document.getElementById("toast");
+            toast.style.display = "block";
+            setTimeout(() => { toast.style.display = "none"; }, 2000);
+        }
+    </script>
+</body>
+</html>
